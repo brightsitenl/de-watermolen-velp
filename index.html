@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant De Watermolen — Fine Dining in een 600-jarige Watermolen · Velp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest: #1A2E1A;
+      --forest-mid: #263D26;
+      --forest-light: #3A5C3A;
+      --stone: #8A8070;
+      --stone-light: #C4B9A8;
+      --gold: #BFA882;
+      --gold-bright: #D4B87A;
+      --cream: #F2EDE4;
+      --off-white: #F9F6F1;
+      --text: #1C1C1C;
+      --text-mid: #4A4035;
+    }
+
+    body { font-family: 'Jost', sans-serif; background: var(--off-white); color: var(--text); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(20, 35, 20, 0.93); backdrop-filter: blur(10px);
+      padding: 0 5%; height: 70px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(191,168,130,0.12);
+    }
+    .nav-logo {
+      display: flex; flex-direction: column;
+    }
+    .nav-logo-main {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold-bright);
+      letter-spacing: 0.06em; line-height: 1;
+    }
+    .nav-logo-sub { font-size: 0.62rem; color: var(--stone-light); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 2px; }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      color: rgba(242,237,228,0.7); font-size: 0.78rem; text-decoration: none;
+      letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .nav-cta {
+      border: 1px solid rgba(191,168,130,0.5); color: var(--gold-bright);
+      padding: 0.45rem 1.4rem; text-decoration: none;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: rgba(191,168,130,0.15); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--forest) 0%, var(--forest-mid) 60%, #2A3D20 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 5% 5rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(191,168,130,0.04) 0%, transparent 70%);
+    }
+    .hero-ornament {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
+    }
+    .hero-ornament-line { width: 60px; height: 1px; background: rgba(191,168,130,0.4); }
+    .hero-ornament-text {
+      font-size: 0.72rem; color: var(--gold); letter-spacing: 0.25em; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6rem); font-weight: 300;
+      color: var(--cream); line-height: 1.05; margin-bottom: 0.5rem;
+    }
+    .hero h1 em { color: var(--gold-bright); font-style: italic; font-weight: 300; }
+    .hero-since {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--stone-light);
+      margin-bottom: 2rem; letter-spacing: 0.05em;
+    }
+    .hero p {
+      max-width: 540px; color: rgba(242,237,228,0.65);
+      line-height: 1.9; margin-bottom: 3rem;
+      font-size: 0.95rem; font-weight: 300; letter-spacing: 0.02em;
+    }
+    .hero-buttons { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .btn-gold {
+      background: var(--gold); color: var(--forest);
+      padding: 0.9rem 2.8rem; text-decoration: none; font-weight: 500;
+      font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-bright); }
+    .btn-outline-gold {
+      border: 1px solid rgba(191,168,130,0.5); color: var(--gold);
+      padding: 0.9rem 2.8rem; text-decoration: none; font-weight: 500;
+      font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      transition: border-color 0.2s;
+    }
+    .btn-outline-gold:hover { border-color: var(--gold); }
+
+    /* MONUMENT STRIP */
+    .monument {
+      background: var(--gold); padding: 1.2rem 5%;
+      display: flex; justify-content: center; align-items: center; gap: 0.8rem;
+    }
+    .monument p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--forest);
+      font-style: italic; letter-spacing: 0.04em;
+    }
+
+    /* STORY */
+    .story { padding: 7rem 5%; background: var(--off-white); }
+    .story-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .story-text .tag {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      color: var(--gold); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .story-text .tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    .story-text h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 500;
+      font-size: clamp(2rem, 4vw, 3rem); color: var(--forest);
+      line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .story-text p { color: var(--text-mid); line-height: 1.9; margin-bottom: 1.2rem; font-size: 0.9rem; font-weight: 300; }
+    .story-text blockquote {
+      border-left: 2px solid var(--gold); padding-left: 1.4rem; margin: 1.5rem 0;
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.15rem; color: var(--forest-light); line-height: 1.6;
+    }
+    .story-visual {
+      background: linear-gradient(160deg, var(--forest) 0%, var(--forest-mid) 100%);
+      border-radius: 2px; min-height: 480px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: 2.5rem; position: relative;
+    }
+    .story-visual-year {
+      position: absolute; top: 2.5rem; right: 2.5rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300;
+      color: rgba(191,168,130,0.12); line-height: 1;
+    }
+    .story-visual-label {
+      width: 100%; background: rgba(191,168,130,0.15);
+      border: 1px solid rgba(191,168,130,0.25); border-radius: 2px;
+      padding: 1.2rem 1.5rem; text-align: center;
+    }
+    .story-visual-label h3 { font-family: 'Cormorant Garamond', serif; color: var(--gold-bright); margin-bottom: 0.3rem; font-size: 1.1rem; }
+    .story-visual-label p { color: rgba(242,237,228,0.6); font-size: 0.78rem; letter-spacing: 0.05em; }
+
+    /* KEUKEN */
+    .keuken {
+      background: var(--forest); padding: 6rem 5%;
+    }
+    .section-center { text-align: center; margin-bottom: 3.5rem; }
+    .section-center .tag {
+      display: inline-block; color: var(--gold); font-size: 0.72rem;
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-center h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 500;
+      font-size: clamp(2rem, 4vw, 3rem); color: var(--cream);
+    }
+    .courses {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px; max-width: 1100px; margin: 0 auto;
+      background: rgba(191,168,130,0.1);
+    }
+    .course {
+      background: rgba(26,46,26,0.95); padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+    .course:hover { background: rgba(58,92,58,0.4); }
+    .course-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300;
+      color: rgba(191,168,130,0.3); line-height: 1; margin-bottom: 0.5rem;
+    }
+    .course h3 {
+      font-family: 'Cormorant Garamond', serif; color: var(--gold-bright);
+      font-size: 1.2rem; margin-bottom: 0.5rem;
+    }
+    .course p { color: rgba(242,237,228,0.6); font-size: 0.85rem; line-height: 1.7; font-weight: 300; }
+    .course .note { color: var(--gold); font-size: 0.78rem; margin-top: 0.8rem; letter-spacing: 0.05em; }
+
+    /* MENUS */
+    .menus {
+      background: var(--cream); padding: 6rem 5%;
+    }
+    .menus-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto;
+    }
+    .menu-box {
+      background: white; border: 1px solid rgba(191,168,130,0.25);
+      padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .menu-box::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+    }
+    .menu-box .label {
+      font-size: 0.72rem; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .menu-box h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+      color: var(--forest); margin-bottom: 0.5rem;
+    }
+    .menu-box .courses-list { list-style: none; margin: 1rem 0; }
+    .menu-box .courses-list li {
+      padding: 0.35rem 0; font-size: 0.85rem; color: var(--text-mid);
+      border-bottom: 1px dotted rgba(191,168,130,0.3); display: flex; justify-content: space-between;
+    }
+    .menu-box .price { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--forest); font-weight: 500; margin-top: 1rem; }
+    .menu-box .price-sub { font-size: 0.78rem; color: var(--stone); margin-top: 0.2rem; }
+
+    /* LOCATIE */
+    .locatie {
+      background: var(--forest-mid); padding: 5rem 5%;
+    }
+    .locatie-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .locatie-text .tag {
+      display: inline-flex; align-items: center; gap: 0.8rem;
+      color: var(--gold); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .locatie-text .tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    .locatie-text h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 500;
+      color: var(--cream); font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 1.2rem;
+    }
+    .locatie-text p { color: rgba(242,237,228,0.7); line-height: 1.9; margin-bottom: 1rem; font-size: 0.9rem; font-weight: 300; }
+    .locatie-details { margin-top: 2rem; }
+    .locatie-detail {
+      display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem;
+      color: rgba(242,237,228,0.8); font-size: 0.88rem;
+    }
+    .locatie-detail strong { color: var(--gold); min-width: 90px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .locatie-map {
+      background: var(--forest); border-radius: 2px; min-height: 360px;
+      display: flex; align-items: center; justify-content: center; font-size: 4rem;
+      border: 1px solid rgba(191,168,130,0.1);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--forest); border-top: 1px solid rgba(191,168,130,0.1);
+      padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; color: var(--gold); font-size: 1.1rem; letter-spacing: 0.05em; }
+    footer p { color: rgba(242,237,228,0.3); font-size: 0.75rem; }
+
+    @media (max-width: 768px) {
+      .story-inner, .locatie-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .story-visual { min-height: 280px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-main">De Watermolen</span>
+    <span class="nav-logo-sub">Velp · Est. ~1425</span>
+  </div>
+  <div class="nav-links">
+    <a href="#keuken">Keuken</a>
+    <a href="#menus">Menu's</a>
+    <a href="#locatie">Reserveren</a>
+  </div>
+  <a href="#locatie" class="nav-cta">Reserveer</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-ornament">
+    <div class="hero-ornament-line"></div>
+    <span class="hero-ornament-text">Nationaal Monument · Velp · Gelderland</span>
+    <div class="hero-ornament-line"></div>
+  </div>
+  <h1>Zeshonderd jaar<br><em>van het land</em></h1>
+  <p class="hero-since">Fine dining in een molen van 1425</p>
+  <p>Een Gelderse watermolen als nationaal monument — en tegelijk een van de meest intieme restaurantplekken van de streek. De Posbank, Burgers' Zoo en het Openluchtmuseum op loopafstand. De keuken: creatief, verfijnd en seizoensgebonden.</p>
+  <div class="hero-buttons">
+    <a href="#menus" class="btn-gold">Ontdek de menu's</a>
+    <a href="#locatie" class="btn-outline-gold">Reserveer een tafel</a>
+  </div>
+</section>
+
+<div class="monument">
+  <p>🏛️ Beschermd Rijksmonument — meer dan 600 jaar culinaire traditie aan het Gelderse water</p>
+</div>
+
+<section class="story">
+  <div class="story-inner">
+    <div class="story-text">
+      <span class="tag">Het Verhaal</span>
+      <h2>Waar de molen maalt<br>en het bord spreekt</h2>
+      <p>Ergens aan het begin van de vijftiende eeuw, in de heuvels net buiten Velp, bouwde men een watermolen. Zes eeuwen later staat hij er nog steeds — maar nu wacht er geen graan, maar een gedekte tafel.</p>
+      <blockquote>"Een locatie die spreekt, een keuken die antwoord geeft."</blockquote>
+      <p>Chef werkt met de seizoenen, met producten van dichtbij: biologisch waar mogelijk, vers waar altijd. Het menu verandert met de oogst, de vergaarbak, de jacht. Steeds anders, steeds eerlijk.</p>
+      <p>De Posbank op wandelafstand, het Openluchtmuseum op twee kilometer. Na het diner een avondwandeling — of gewoon nog een glas wijn bij kaarslicht in de molen.</p>
+    </div>
+    <div class="story-visual">
+      <div class="story-visual-year">1425</div>
+      <div class="story-visual-label">
+        <h3>Rijksmonument</h3>
+        <p>Meer dan 600 jaar geschiedenis — uniek in Gelderland</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="keuken" class="keuken">
+  <div class="section-center">
+    <span class="tag">De Keuken</span>
+    <h2>Creatief · Verfijnd · Seizoensgebonden</h2>
+  </div>
+  <div class="courses">
+    <div class="course">
+      <div class="course-num">01</div>
+      <h3>Amuses</h3>
+      <p>Kleine verrassingen van de chef — een eerste glimp van wat de avond brengt. Seizoensgebonden, altijd anders.</p>
+    </div>
+    <div class="course">
+      <div class="course-num">02</div>
+      <h3>Voorgerecht</h3>
+      <p>Licht, verfijnd en inventief — vaak met lokale groenten, vers gevangen vis of streekkaas uit de regio.</p>
+    </div>
+    <div class="course">
+      <div class="course-num">03</div>
+      <h3>Tussengerecht</h3>
+      <p>In het uitgebreide menu een extra akte — soep, sorbet of een kleine savoureuze tussenstap.</p>
+      <div class="note">In uitgebreid menu</div>
+    </div>
+    <div class="course">
+      <div class="course-num">04</div>
+      <h3>Hoofdgerecht</h3>
+      <p>Het hart van de avond — vlees, vis of groente bereid met respect voor het product en de seizoenen.</p>
+    </div>
+    <div class="course">
+      <div class="course-num">05</div>
+      <h3>Dessert</h3>
+      <p>Huisgemaakte patisserie — zoet, speels en met aandacht voor textuur en evenwicht.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menus" class="menus">
+  <div class="section-center" style="color: var(--text);">
+    <span class="tag" style="color: var(--gold);">Menu's & Arrangementen</span>
+    <h2 style="font-family: 'Cormorant Garamond', serif; color: var(--forest); font-size: clamp(2rem,4vw,3rem);">Kies jouw avond</h2>
+  </div>
+  <div class="menus-grid">
+    <div class="menu-box">
+      <div class="label">Compact</div>
+      <h3>3-Gangen</h3>
+      <ul class="courses-list">
+        <li><span>Amuses</span><span>—</span></li>
+        <li><span>Voorgerecht</span><span>—</span></li>
+        <li><span>Hoofdgerecht</span><span>—</span></li>
+        <li><span>Dessert</span><span>—</span></li>
+      </ul>
+      <p style="font-size:0.82rem; color:var(--text-mid);">Ook à la carte mogelijk</p>
+    </div>
+    <div class="menu-box">
+      <div class="label">Uitgebreid</div>
+      <h3>5-Gangen</h3>
+      <ul class="courses-list">
+        <li><span>Amuses</span><span>—</span></li>
+        <li><span>Voorgerecht</span><span>—</span></li>
+        <li><span>Tussengerecht</span><span>—</span></li>
+        <li><span>Hoofdgerecht</span><span>—</span></li>
+        <li><span>Kaas of Dessert</span><span>—</span></li>
+      </ul>
+      <p style="font-size:0.82rem; color:var(--text-mid);">Inclusief wijnadvies op aanvraag</p>
+    </div>
+    <div class="menu-box">
+      <div class="label">Takeaway</div>
+      <h3>Thuisbezorgd</h3>
+      <ul class="courses-list">
+        <li><span>Bereide gerechten</span><span>—</span></li>
+        <li><span>6 dagen per week</span><span>—</span></li>
+      </ul>
+      <p style="font-size:0.82rem; color:var(--text-mid);">Minimumbestelling €75 — bel voor details</p>
+    </div>
+  </div>
+</section>
+
+<section id="locatie" class="locatie">
+  <div class="locatie-inner">
+    <div class="locatie-text">
+      <span class="tag">Bezoek & Reserveer</span>
+      <h2>In de heuvels van Velp,<br>tussen Posbank en Arnhem</h2>
+      <p>De Watermolen ligt verscholen in het groen — vlak bij de Posbank, het Openluchtmuseum en Burgers' Zoo. Gratis parkeren, uitstekend bereikbaar met het openbaar vervoer.</p>
+      <p>We zijn open dinsdag tot en met zaterdag. Reserveer altijd van tevoren — de molenkeuken werkt op kleine, persoonlijke schaal.</p>
+      <div class="locatie-details">
+        <div class="locatie-detail"><strong>Adres</strong><span>Velp, Gelderland</span></div>
+        <div class="locatie-detail"><strong>Telefoon</strong><span><a href="mailto:info@de-watermolen.nl" style="color:var(--gold-bright); text-decoration:none;">info@de-watermolen.nl</a></span></div>
+        <div class="locatie-detail"><strong>Open</strong><span>Di–Za · Lunch 12:00–13:30 · Diner 17:00–22:00</span></div>
+        <div class="locatie-detail"><strong>Gesloten</strong><span>Zondag & Maandag</span></div>
+      </div>
+    </div>
+    <div class="locatie-map">🏚️</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">De Watermolen · Velp</div>
+  <p>Rijksmonument · Fine Dining · Gelderland</p>
+  <p style="color:rgba(191,168,130,0.25); font-size:0.7rem;">Conceptsite door BrightSite.nl</p>
+</footer>
+
+</body>
+</html>
